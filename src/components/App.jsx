@@ -16,8 +16,15 @@ function App() {
   function handleAddToy(newToy) {
     setToys([...toys, newToy]);
   }
-function handleDeleteToy(id) {
+ function handleDeleteToy(id) {
   const updatedToys = toys.filter((toy) => toy.id !== id);
+  setToys(updatedToys);
+ }
+ function handleUpdateToy(updatedToy) {
+  const updatedToys = toys.map((toy) =>
+    toy.id === updatedToy.id ? updatedToy : toy
+  );
+
   setToys(updatedToys);
 }
   return (
@@ -25,7 +32,7 @@ function handleDeleteToy(id) {
       <ToyForm onAddToy={handleAddToy} />
       <div id="toy-collection">
         {toys.map((toy) => (
-          <ToyCard key={toy.id} toy={toy} />
+          <ToyCard key={toy.id} toy={toy} onDeleteToy={handleDeleteToy} />
         ))}
       </div>
     </div>
