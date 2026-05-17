@@ -2,37 +2,50 @@ import { useEffect, useState } from "react";
 import ToyForm from "./ToyForm";
 import ToyCard from "./ToyCard";
 
-const API_URL = "http://localhost:3001/toys";
-
 function App() {
   const [toys, setToys] = useState([]);
+  const [showForm, setShowForm] = useState(false);
 
   useEffect(() => {
-    fetch(API_URL)
+    fetch("http://localhost:3001/toys")
       .then((res) => res.json())
-      .then((toysData) => setToys(toysData));
+      .then((data) => setToys(data));
   }, []);
 
   function handleAddToy(newToy) {
     setToys([...toys, newToy]);
   }
- function handleDeleteToy(id) {
-  const updatedToys = toys.filter((toy) => toy.id !== id);
-  setToys(updatedToys);
- }
- function handleUpdateToy(updatedToy) {
-  const updatedToys = toys.map((toy) =>
-    toy.id === updatedToy.id ? updatedToy : toy
-  );
 
-  setToys(updatedToys);
-}
+  function handleDeleteToy(deletedToy) {
+    setToys(toys.filter((toy) => toy.id !== deletedToy.id));
+  }
+
+  function handleUpdateToy(updatedToy) {
+    setToys(
+      toys.map((toy) => {
+        if (toy.id === updatedToy.id) {
+          return updatedToy;
+        } else {
+          return toy;
+        }
+      })
+    );
+  }
+
   return (
     <div>
-      <ToyForm onAddToy={handleAddToy} />
+      <button onClick={() => setShowForm(!showForm)}>Add a Toy</button>
+
+      {showForm ? <ToyForm onAddToy={handleAddToy} /> : null}
+
       <div id="toy-collection">
         {toys.map((toy) => (
-          <ToyCard key={toy.id} toy={toy} onDeleteToy={handleDeleteToy} />
+          <ToyCard
+            key={toy.id}
+            toy={toy}
+            onDeleteToy={handleDeleteToy}
+            onUpdateToy={handleUpdateToy}
+          />
         ))}
       </div>
     </div>

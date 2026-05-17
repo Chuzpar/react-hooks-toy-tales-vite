@@ -1,32 +1,41 @@
 import { useState } from "react";
 
-const API_URL = "http://localhost:3001/toys";
-
 function ToyForm({ onAddToy }) {
-  const [name, setName] = useState("");
-  const [image, setImage] = useState("");
+  const [formData, setFormData] = useState({
+    name: "",
+    image: "",
+  });
+
+  function handleChange(e) {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  }
 
   function handleSubmit(e) {
     e.preventDefault();
 
-    const newToyData = {
-      name: name,
-      image: image,
+    const newToy = {
+      name: formData.name,
+      image: formData.image,
       likes: 0,
     };
 
-    fetch(API_URL, {
+    fetch("http://localhost:3001/toys", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(newToyData),
+      body: JSON.stringify(newToy),
     })
       .then((res) => res.json())
-      .then((newToy) => {
-        onAddToy(newToy);
-        setName("");
-        setImage("");
+      .then((createdToy) => {
+        onAddToy(createdToy);
+        setFormData({
+          name: "",
+          image: "",
+        });
       });
   }
 
@@ -34,24 +43,29 @@ function ToyForm({ onAddToy }) {
     <div className="container">
       <form className="add-toy-form" onSubmit={handleSubmit}>
         <h3>Create a toy!</h3>
+
         <input
           type="text"
           name="name"
           placeholder="Enter a toy's name..."
           className="input-text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
+          value={formData.name}
+          onChange={handleChange}
         />
+
         <br />
+
         <input
           type="text"
           name="image"
           placeholder="Enter a toy's image URL..."
           className="input-text"
-          value={image}
-          onChange={(e) => setImage(e.target.value)}
+          value={formData.image}
+          onChange={handleChange}
         />
+
         <br />
+
         <input
           type="submit"
           name="submit"
@@ -62,5 +76,4 @@ function ToyForm({ onAddToy }) {
     </div>
   );
 }
-
 export default ToyForm;
