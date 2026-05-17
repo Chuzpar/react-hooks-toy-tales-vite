@@ -16,7 +16,10 @@ function App() {
   function handleAddToy(newToy) {
     setToys([...toys, newToy]);
   }
-
+function handleDeleteToy(id) {
+  const updatedToys = toys.filter((toy) => toy.id !== id);
+  setToys(updatedToys);
+}
   return (
     <div>
       <ToyForm onAddToy={handleAddToy} />
