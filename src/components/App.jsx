@@ -13,9 +13,13 @@ function App() {
       .then((toysData) => setToys(toysData));
   }, []);
 
+  function handleAddToy(newToy) {
+    setToys([...toys, newToy]);
+  }
+
   return (
     <div>
-      <ToyForm />
+      <ToyForm onAddToy={handleAddToy} />
       <div id="toy-collection">
         {toys.map((toy) => (
           <ToyCard key={toy.id} toy={toy} />
